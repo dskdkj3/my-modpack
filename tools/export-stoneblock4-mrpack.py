@@ -18,6 +18,7 @@ VM_REPO = "VM-Chinese-translate-group/StoneBlock4-Chinese"
 VM_TAG = "1.13.1"
 VM_RAW_BASE = f"https://raw.githubusercontent.com/{VM_REPO}/{VM_TAG}/CNPack"
 VM_EXCLUDED_SUBSTRINGS = ("别给玩家", "誰人的日志", "谁人的日志")
+WINDOWS_INVALID_PATH_CHARS = '<>:"|?*'
 
 EXTRA_CLIENT_FILES = [
     {
@@ -30,6 +31,7 @@ EXTRA_CLIENT_FILES = [
             "sha512": "8b39994ee6c5d71b8afacc80c2d13dd92fad10281374392c0049d1b6aebc823d7e137125268dee7383d3ff753eacf708fbe87d773cf0087d7b6057a05cf18ad3",
         },
         "env": {"client": "required", "server": "unsupported"},
+        "fileSize": 30113661,
     },
     {
         "path": "mods/EuphoriaPatcher-1.8.6-r5.7.1-neoforge.jar",
@@ -41,6 +43,7 @@ EXTRA_CLIENT_FILES = [
             "sha512": "da27371209629901a2e01d3413f08677119a5a9aa8deda8dc787b6124d2240e2ea748865a6b3a3065cca81428d57ffe4a8db855d19517aa6c3ec41c14535fd7e",
         },
         "env": {"client": "required", "server": "unsupported"},
+        "fileSize": 2773488,
     },
 ]
 
@@ -108,6 +111,45 @@ def vm_index_files(vm_zip_path: Path) -> list[dict]:
     return files
 
 
+def validate_index_files(files: list[dict]) -> None:
+    seen_paths: set[str] = set()
+    for entry in files:
+        path = entry.get("path")
+        if not isinstance(path, str) or not path:
+            raise ValueError(f"invalid file path: {path!r}")
+        parts = PurePosixPath(path).parts
+        if (
+            PurePosixPath(path).is_absolute()
+            or ".." in parts
+            or "\\" in path
+            or any(char in path for char in WINDOWS_INVALID_PATH_CHARS)
+        ):
+            raise ValueError(f"unsafe file path: {path!r}")
+        if path in seen_paths:
+            raise ValueError(f"duplicate file path: {path!r}")
+        seen_paths.add(path)
+
+        downloads = entry.get("downloads")
+        if (
+            not isinstance(downloads, list)
+            or not downloads
+            or not all(isinstance(item, str) for item in downloads)
+        ):
+            raise ValueError(f"{path}: downloads must be a non-empty string list")
+
+        hashes = entry.get("hashes")
+        if (
+            not isinstance(hashes, dict)
+            or not isinstance(hashes.get("sha1"), str)
+            or not isinstance(hashes.get("sha512"), str)
+        ):
+            raise ValueError(f"{path}: hashes.sha1 and hashes.sha512 are required")
+
+        file_size = entry.get("fileSize")
+        if not isinstance(file_size, int) or file_size < 0:
+            raise ValueError(f"{path}: fileSize must be a non-negative integer")
+
+
 def write_overrides(zip_out: zipfile.ZipFile, overrides_dir: Path) -> int:
     if not overrides_dir.exists():
         return 0
@@ -136,6 +178,7 @@ def main() -> int:
     files.extend(vm_index_files(args.vm_zip))
     files.extend(EXTRA_CLIENT_FILES)
     files.sort(key=lambda entry: entry["path"])
+    validate_index_files(files)
 
     index = {
         "formatVersion": 1,
