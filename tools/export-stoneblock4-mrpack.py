@@ -45,6 +45,18 @@ EXTRA_CLIENT_FILES = [
         "env": {"client": "required", "server": "unsupported"},
         "fileSize": 2773488,
     },
+    {
+        "path": "mods/jecharacters-1.21-neoforge-4.5.24.jar",
+        "downloads": [
+            "https://mediafilez.forgecdn.net/files/8117/474/jecharacters-1.21-neoforge-4.5.24.jar"
+        ],
+        "hashes": {
+            "sha1": "78e80104521d08be33fcac58b769e7dbc91e9fed",
+            "sha512": "94136da605f5bdd48ea75b222300051ad88a0fff82ec96314651e879a27601374fa4a0aa0d8d77937b4cfb4ce4ec8bd106949a03b4d4d6fcff2e221e372ae270",
+        },
+        "env": {"client": "required", "server": "unsupported"},
+        "fileSize": 243891,
+    },
 ]
 
 
@@ -185,7 +197,7 @@ def main() -> int:
         "game": "minecraft",
         "versionId": PACK_VERSION,
         "name": "FTB StoneBlock 4 1.13.1 + zh + DH",
-        "summary": "Private HMCL/PCL2 client pack with VM Chinese translation, Distant Horizons, Complementary Reimagined r5.7.1, and Euphoria Patches.",
+        "summary": "Private HMCL/PCL2 client pack with VM Chinese translation, Distant Horizons, Complementary Reimagined r5.7.1, Euphoria Patches, and pinyin search.",
         "files": files,
         "dependencies": {
             "minecraft": MINECRAFT_VERSION,

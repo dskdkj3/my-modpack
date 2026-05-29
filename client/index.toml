@@ -27726,6 +27726,11 @@ hash = "e9656f5d7537f781051cc26990045b0093c0dbf656fc06c3847fb379bef5192f"
 metafile = true
 
 [[files]]
+file = "mods/just-enough-characters.pw.toml"
+hash = "7def863bb91ab596ae4676ade8cb752020696f9d69e033244802118a24371529"
+metafile = true
+
+[[files]]
 file = "mods/just-hammers-neoforge-21.1.4.jar.pw.toml"
 hash = "73d2789f32ad19bad6a14cb572e76ef49e0272b452f2f5fd3b3858112774ee28"
 metafile = true

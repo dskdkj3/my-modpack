@@ -12,6 +12,7 @@ Client additions:
 - VM Chinese translation release `1.13.1`.
 - Distant Horizons `3.0.3-b-1.21.1` for NeoForge/Fabric.
 - Euphoria Patcher `1.8.6-r5.7.1-neoforge`.
+- Just Enough Characters `4.5.24` for Chinese/pinyin searching in client-side item UIs.
 - FTB's bundled Complementary Reimagined `r5.7.1`; this branch intentionally does not upgrade to `r5.8`.
 - Default client overrides for `zh_cn` and Iris shader activation.
 
